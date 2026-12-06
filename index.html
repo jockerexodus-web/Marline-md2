@@ -82,6 +82,43 @@
   }
   .links a:hover{transform:translateY(-2px);border-color:var(--blue);}
   .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;}
+
+  /* --- NOUVEAU STYLE POUR LE MENU HTML --- */
+  .menu-preview {
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--blue);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: left;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #a9cfe9;
+    box-shadow: inset 0 0 15px rgba(77, 184, 255, 0.2);
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  .menu-preview.show {
+    display: block;
+  }
+  .menu-preview .title {
+    color: var(--blue2);
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+    display: block;
+    text-transform: uppercase;
+  }
+  .menu-preview .highlight {
+    color: #fff;
+    font-weight: bold;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 </style>
 </head>
 <body>
@@ -89,7 +126,7 @@
 
 <div class="wrap">
   <div class="rose-big">🌹</div>
-  <h1>MINI PAPINO MD</h1>
+  <h1>MINI MARLINE MD</h1>
   <div class="by">créé par <b>DEV TCHATCHIBARA 🌹</b></div>
 
   <div class="card">
@@ -103,6 +140,31 @@
       Entre ton numéro avec l'indicatif, sans + ni espaces. Puis ouvre WhatsApp → Paramètres →
       Appareils connectés → Connecter un appareil → « Connecter avec un numéro de téléphone », et saisis le code.
     </div>
+    
+    <!-- APERÇU DU MENU HTML -->
+    <div id="htmlMenu" class="menu-preview">
+      <span class="title">╭━━━━〔 🌹 MARLINE MD 🌹 〕━━━━╮</span>
+      <br>
+      🟢 <span class="highlight">Statut :</span> Connecté avec succès !<br>
+      👑 <span class="highlight">Préfixe :</span> .<br>
+      📡 <span class="highlight">Chaîne :</span> Rejoins notre chaîne<br>
+      ────────────────────<br>
+      ⚡ <span class="highlight">Commandes de Base :</span><br>
+      ├ 📜 <span class="highlight">.menu</span> : Afficher ce menu<br>
+      ├ 🏓 <span class="highlight">.ping</span> : Tester la vitesse<br>
+      ├ 👑 <span class="highlight">.owner</span> : Infos du créateur<br>
+      ├ 🔄 <span class="highlight">.restart</span> : Redémarrer le bot<br>
+      ────────────────────<br>
+      🎵 <span class="highlight">Téléchargements :</span><br>
+      ├ 🎶 <span class="highlight">.play</span> : Jouer une musique<br>
+      ├ 🎥 <span class="highlight">.video</span> : Télécharger une vidéo<br>
+      ────────────────────<br>
+      🤖 <span class="highlight">Intelligence Artificielle :</span><br>
+      ├ 🧠 <span class="highlight">.gpt</span> : Poser une question<br>
+      ╰━━━━━━━━━━━━━━━━━━╯<br>
+      <span style="font-size:11px; color:#7ad0ff; text-align:center; display:block; margin-top:10px;">POWERED BY DEV TCHATCHIBARA</span>
+    </div>
+
   </div>
 
   <div class="links">
@@ -121,10 +183,11 @@ const hint = document.getElementById('hint');
 const btn = document.getElementById('getCodeBtn');
 const copyBtn = document.getElementById('copyBtn');
 const input = document.getElementById('numberInput');
+const htmlMenu = document.getElementById('htmlMenu'); // Récupération de l'élément du menu
 let pollTimer = null, lastCode = '';
 const sessionsCount = document.getElementById('sessionsCount');
 
-// Nombre de sessions : ne baisse jamais (un utilisateur déconnecté reste compté « connecté »)
+// Nombre de sessions
 async function loadSessions(){
   try{
     const r = await fetch('/api/sessions');
@@ -147,6 +210,10 @@ function watch(number){
         codeBox.textContent = '✓';
         copyBtn.classList.add('hidden');
         hint.textContent = 'MINI MARLINE MD est connecté. Envoie .menu sur WhatsApp.';
+        
+        // AFFICHER LE MENU HTML QUAND C'EST CONNECTÉ
+        htmlMenu.classList.add('show'); 
+        
         loadSessions();
       }
     } catch(e){}
@@ -163,13 +230,16 @@ async function getCode(){
   btn.disabled = true;
   statusTag.textContent = '⏳ Préparation…';
   copyBtn.classList.add('hidden');
+  htmlMenu.classList.remove('show'); // Cacher le menu au début
+  
   try{
     const r = await fetch('/api/code?number=' + encodeURIComponent(number));
     const d = await r.json();
     if (d.status === 'already_connected') {
       statusTag.textContent = '🟢 Connecté';
       codeBox.textContent = '✓';
-      hint.textContent = 'Ce numéro est déjà connecté à MINI Marline MD.';
+      hint.textContent = 'Ce numéro est déjà connecté à MINI MARLINE MD.';
+      htmlMenu.classList.add('show'); // Afficher si déjà connecté
     } else if (d.code) {
       lastCode = d.code;
       statusTag.textContent = '🌹 En attente de connexion';
@@ -187,11 +257,12 @@ async function getCode(){
   }
   btn.disabled = false;
 }
+
 copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(lastCode); copyBtn.textContent = 'Code copié ✓';
     statusTag.textContent = '⏳ En attente de ta connexion…';
-    hint.textContent = 'Code copié. Colle-le dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone. Le site passera en « connecté » quand ce sera fait.';
+    hint.textContent = 'Code copié. Colle-le dans WhatsApp. Le site passera en « connecté » quand ce sera fait.';
   }
   catch(e) { copyBtn.textContent = 'Copie impossible'; }
   setTimeout(() => copyBtn.textContent = 'Copier le code', 1800);
