@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MINI PAPINO MD | Pairing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#1a0410; --bg2:#3a0a24; --card:rgba(255,255,255,.07);
+    --rose:#ff4d88; --rose2:#ff7aa8; --deep:#c2185b; --gold:#ffd6e4;
+    --text:#fff1f6; --muted:#e9a9c0; --border:rgba(255,122,168,.35);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{min-height:100%;}
+  body{
+    font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text);
+    background:radial-gradient(1200px 700px at 50% -10%, #6a1241 0%, var(--bg2) 38%, var(--bg1) 100%) fixed;
+    min-height:100vh; display:flex; justify-content:center; overflow-x:hidden;
+    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  }
+  /* pétales */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .petals i{position:absolute;top:-8vh;width:12px;height:16px;border-radius:80% 0 80% 0;
+    background:linear-gradient(135deg,var(--rose2),var(--deep));opacity:.55;animation:fall linear infinite;}
+  @keyframes fall{to{transform:translate3d(var(--dx,40px),112vh,0) rotate(540deg);}}
+  .petals i:nth-child(1){left:6%;animation-duration:13s;--dx:50px;}
+  .petals i:nth-child(2){left:18%;animation-duration:17s;animation-delay:-4s;--dx:-40px;width:9px;height:12px;}
+  .petals i:nth-child(3){left:32%;animation-duration:15s;animation-delay:-8s;--dx:60px;}
+  .petals i:nth-child(4){left:47%;animation-duration:19s;animation-delay:-2s;--dx:-30px;width:10px;height:13px;}
+  .petals i:nth-child(5){left:61%;animation-duration:14s;animation-delay:-10s;--dx:45px;}
+  .petals i:nth-child(6){left:74%;animation-duration:18s;animation-delay:-6s;--dx:-55px;width:9px;height:12px;}
+  .petals i:nth-child(7){left:86%;animation-duration:16s;animation-delay:-12s;--dx:35px;}
+  .petals i:nth-child(8){left:94%;animation-duration:20s;animation-delay:-1s;--dx:-45px;width:10px;height:13px;}
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:44px 18px 36px;}
+  .rose-big{text-align:center;font-size:54px;filter:drop-shadow(0 6px 22px rgba(255,77,136,.7));animation:float 4s ease-in-out infinite;}
+  @keyframes float{50%{transform:translateY(-6px);}}
+  h1{font-family:'Playfair Display',serif;font-style:italic;text-align:center;font-size:34px;line-height:1.1;margin-top:6px;
+     background:linear-gradient(90deg,#fff,var(--gold) 40%,var(--rose2));-webkit-background-clip:text;background-clip:text;color:transparent;
+     letter-spacing:.5px;}
+  .by{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 26px;letter-spacing:.4px;}
+  .by b{color:var(--gold);font-weight:600;}
+
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:22px; padding:26px 22px; text-align:center;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 12px 40px rgba(194,24,91,.35), inset 0 1px 0 rgba(255,255,255,.12); margin-bottom:18px;
+  }
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;
+    background:rgba(255,77,136,.16);border:1px solid var(--border);color:var(--gold);}
+  input{
+    width:100%;margin-top:20px;padding:15px 16px;border-radius:14px;border:1px solid var(--border);
+    background:rgba(0,0,0,.28);color:var(--text);font:500 17px 'Poppins',sans-serif;text-align:center;letter-spacing:1.5px;
+  }
+  input::placeholder{color:#c98aa5;letter-spacing:1px;}
+  input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,77,136,.25);}
+  .code{
+    font-family:'Playfair Display',serif;font-size:36px;font-weight:800;letter-spacing:5px;margin:22px 0 6px;word-break:break-all;
+    background:linear-gradient(90deg,#fff,var(--rose2));-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 30px rgba(255,77,136,.45);
+  }
+  button{
+    width:100%;padding:15px;border:none;border-radius:14px;color:#fff;font:600 15px 'Poppins',sans-serif;cursor:pointer;margin-top:14px;
+    background:linear-gradient(135deg,var(--rose),var(--deep));box-shadow:0 8px 24px rgba(255,77,136,.45);
+    transition:transform .15s, box-shadow .15s;
+  }
+  button:active{transform:scale(.98);}
+  button:disabled{opacity:.6;cursor:default;}
+  button.ghost{background:transparent;border:1px solid var(--border);box-shadow:none;margin-top:10px;padding:11px;font-size:13px;color:var(--gold);}
+  .count{margin-top:12px;font-size:13px;color:var(--gold);letter-spacing:.3px;}
+  .count b{font-size:16px;color:#fff;}
+  .hidden{display:none;}
+  .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .links a{
+    display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border-radius:14px;text-decoration:none;
+    color:var(--text);font-size:13px;font-weight:500;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);
+    transition:transform .15s,border-color .15s;
+  }
+  .links a:hover{transform:translateY(-2px);border-color:var(--rose);}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;}
+</style>
+</head>
+<body>
+<div class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <div class="rose-big">🌹</div>
+  <h1>MINI PAPINO MD</h1>
+  <div class="by">créé par <b>DEV TCHATCHIBARA 🌹</b></div>
+
+  <div class="card">
+    <span class="tag" id="statusTag">Prêt</span>
+    <div class="count" id="sessionsBox">👥 <b id="sessionsCount">0</b> sessions connectées</div>
+    <input id="numberInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="241XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif">
+    <div class="code" id="codeBox">— — — —</div>
+    <button id="getCodeBtn">Obtenir le code</button>
+    <button id="copyBtn" class="ghost hidden">Copier le code</button>
+    <div class="hint" id="hint">
+      Entre ton numéro avec l'indicatif, sans + ni espaces. Puis ouvre WhatsApp → Paramètres →
+      Appareils connectés → Connecter un appareil → « Connecter avec un numéro de téléphone », et saisis le code.
+    </div>
+  </div>
+
+  <div class="links">
+    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">💬 Groupe WhatsApp</a>
+    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">📡 Chaîne WhatsApp</a>
+    <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">📢 Telegram 1</a>
+    <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">📢 Telegram 2</a>
+  </div>
+  <div class="foot">MINI MARLINE MD · DEV TCHATCHIBARA 🌹</div>
+</div>
+
+<script>
+const statusTag = document.getElementById('statusTag');
+const codeBox = document.getElementById('codeBox');
+const hint = document.getElementById('hint');
+const btn = document.getElementById('getCodeBtn');
+const copyBtn = document.getElementById('copyBtn');
+const input = document.getElementById('numberInput');
+let pollTimer = null, lastCode = '';
+const sessionsCount = document.getElementById('sessionsCount');
+
+// Nombre de sessions : ne baisse jamais (un utilisateur déconnecté reste compté « connecté »)
+async function loadSessions(){
+  try{
+    const r = await fetch('/api/sessions');
+    const d = await r.json();
+    if (typeof d.count === 'number') sessionsCount.textContent = d.count;
+  } catch(e){}
+}
+loadSessions();
+setInterval(loadSessions, 15000);
+
+function watch(number){
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try{
+      const r = await fetch('/api/status?number=' + encodeURIComponent(number));
+      const d = await r.json();
+      if (d.isConnected) {
+        clearInterval(pollTimer);
+        statusTag.textContent = '🟢 Connecté' + (d.sessionNumber ? ' · session #' + d.sessionNumber : '');
+        codeBox.textContent = '✓';
+        copyBtn.classList.add('hidden');
+        hint.textContent = 'MINI PAPINO MD est connecté. Envoie .menu sur WhatsApp.';
+        loadSessions();
+      }
+    } catch(e){}
+  }, 5000);
+}
+
+async function getCode(){
+  const number = input.value.replace(/[^0-9]/g, '');
+  if (number.length < 8 || number.length > 15) {
+    statusTag.textContent = '⚠️ Numéro invalide';
+    hint.textContent = 'Entre ton numéro avec l’indicatif, sans + ni espaces (ex : 221755545742).';
+    return;
+  }
+  btn.disabled = true;
+  statusTag.textContent = '⏳ Préparation…';
+  copyBtn.classList.add('hidden');
+  try{
+    const r = await fetch('/api/code?number=' + encodeURIComponent(number));
+    const d = await r.json();
+    if (d.status === 'already_connected') {
+      statusTag.textContent = '🟢 Connecté';
+      codeBox.textContent = '✓';
+      hint.textContent = 'Ce numéro est déjà connecté à MINI PAPINO MD.';
+    } else if (d.code) {
+      lastCode = d.code;
+      statusTag.textContent = '🌹 En attente de connexion';
+      codeBox.textContent = d.code;
+      copyBtn.classList.remove('hidden');
+      hint.textContent = 'Saisis ce code dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone.';
+      watch(number);
+    } else {
+      statusTag.textContent = '🔴 Erreur';
+      hint.textContent = d.message || d.error || 'Réessaie dans un instant.';
+    }
+  } catch(e){
+    statusTag.textContent = '🔴 Hors ligne';
+    hint.textContent = 'Impossible de joindre le serveur.';
+  }
+  btn.disabled = false;
+}
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(lastCode); copyBtn.textContent = 'Code copié ✓';
+    statusTag.textContent = '⏳ En attente de ta connexion…';
+    hint.textContent = 'Code copié. Colle-le dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone. Le site passera en « connecté » quand ce sera fait.';
+  }
+  catch(e) { copyBtn.textContent = 'Copie impossible'; }
+  setTimeout(() => copyBtn.textContent = 'Copier le code', 1800);
+});
+btn.addEventListener('click', getCode);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
+</script>
+</body>
+</html>
